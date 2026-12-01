@@ -121,9 +121,9 @@
       </div>
     </div>
     <div class="card">
-      <div class="label">Total comisiones cobradas</div>
+      <div class="label">Total comisiones venta pagadas</div>
       <div class="value" id="kpi-total-cobradas">$0</div>
-      <div class="sub">Neto RTS (SSC) + Neto J (RTSC)</div>
+      <div class="sub">RTS <span class="empresa-tag tag-rts">Col L</span> + RTSC <span class="empresa-tag tag-rtsc">Com. Venta</span> · ambas empresas</div>
     </div>
   </div>
 
@@ -315,9 +315,8 @@ function renderEstadisticas() {
                      + DATA_COMISIONES.rtsc_j.slice(0,n).reduce((s,v)=>s+v,0);
   const combVenta    = DATA_COMISIONES.ssc_colL.slice(0,n).reduce((s,v)=>s+v,0)
                      + DATA_COMISIONES.rtsc_l.slice(0,n).reduce((s,v)=>s+v,0);
-  const netoRTStotal = DATA_2026_COBRADO.total.slice(0,n).reduce((s,v)=>s+v,0);
-  const rtscJtotal   = DATA_COMISIONES.rtsc_j.slice(0,n).reduce((s,v)=>s+v,0);
-  const totalCobradas = netoRTStotal + rtscJtotal;
+  const totalCobradas = DATA_COMISIONES.ssc_colL.slice(0,n).reduce((s,v)=>s+v,0)
+                      + DATA_COMISIONES.rtsc_l.slice(0,n).reduce((s,v)=>s+v,0);
 
   document.getElementById("kpi-comb-agencias").textContent = "$ " + fmtMoney(combAgencias);
   document.getElementById("kpi-comb-venta").textContent    = "$ " + fmtMoney(combVenta);
