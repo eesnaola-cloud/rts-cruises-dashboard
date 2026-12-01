@@ -123,7 +123,7 @@
     <div class="card">
       <div class="label">Total comisiones venta pagadas</div>
       <div class="value" id="kpi-total-cobradas">$0</div>
-      <div class="sub">RTS <span class="empresa-tag tag-rts">Col L</span> + RTSC <span class="empresa-tag tag-rtsc">Com. Venta</span> · ambas empresas</div>
+      <div class="sub">RTS <span class="empresa-tag tag-rts">40% s/Neto</span> + RTSC <span class="empresa-tag tag-rtsc">5% Ventas</span></div>
     </div>
   </div>
 
@@ -244,8 +244,12 @@ const MESES_COBRADO_DISPONIBLES = DATA_2026_COBRADO.total.length;
 const DATA_COMISIONES = {
   ssc_enUSD: [5173.21,9586.83,5906.94,4253.89,14091.68,23577.22,7722.11,3657.75,1695.73,5930.03,84],
   ssc_colL:  [0,9586.83,5906.94,4253.89,14091.68,23577.22,7722.11,3657.75,1695.73,5930.03,84],
+  // SSC col K = "40% s/Neto" (comisión pagada a Claudia)
+  ssc_colK:  [4410.01,7238.44,4647.14,1605.82,12140.49,22334.02,1936.86,2807.35,1142.13,5930.03,84],
   rtsc_j:    [0,0,0,0,0,2142,7165.71,12514.4,15822.6,14264.98,31244.88],
   rtsc_l:    [0,0,0,0,0,2034.9,6807.43,11888.68,15031.47,13551.73,29682.64],
+  // RTSC col K = "5% Ventas" (comisión de venta pagada)
+  rtsc_k:    [0,0,0,0,0,107.1,358.29,625.72,791.13,713.25,1562.24],
 };
 const BENCH_AGENCIAS = {nov:266903,dic:291229};
 const BENCH_VENTA    = {nov:162608,dic:177204};
@@ -315,8 +319,8 @@ function renderEstadisticas() {
                      + DATA_COMISIONES.rtsc_j.slice(0,n).reduce((s,v)=>s+v,0);
   const combVenta    = DATA_COMISIONES.ssc_colL.slice(0,n).reduce((s,v)=>s+v,0)
                      + DATA_COMISIONES.rtsc_l.slice(0,n).reduce((s,v)=>s+v,0);
-  const totalCobradas = DATA_COMISIONES.ssc_colL.slice(0,n).reduce((s,v)=>s+v,0)
-                      + DATA_COMISIONES.rtsc_l.slice(0,n).reduce((s,v)=>s+v,0);
+  const totalCobradas = DATA_COMISIONES.ssc_colK.slice(0,n).reduce((s,v)=>s+v,0)
+                      + DATA_COMISIONES.rtsc_k.slice(0,n).reduce((s,v)=>s+v,0);
 
   document.getElementById("kpi-comb-agencias").textContent = "$ " + fmtMoney(combAgencias);
   document.getElementById("kpi-comb-venta").textContent    = "$ " + fmtMoney(combVenta);
