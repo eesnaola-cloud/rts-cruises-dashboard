@@ -132,6 +132,12 @@
     </div>
   </div>
 
+  <!-- === SECCIÓN 1b: EMBUDO DE COMISIONES === -->
+  <h2 class="section-title">Flujo de comisiones 2026 <span class="section-sub">— acumulado Ene–Nov · RTS + RTSC</span></h2>
+  <div class="panel" style="margin-bottom:20px;">
+    <canvas id="chartEmbudo" style="max-height:420px;"></canvas>
+  </div>
+
   <!-- === SECCIÓN 2: NAVIERAS === -->
   <h2 class="section-title">Comisiones por naviera <span class="section-sub">— SSC + RTSC combinados</span></h2>
   <div class="grid2">
@@ -586,7 +592,86 @@ async function loadData() {
   }
 }
 
+function renderEmbudo() {
+  const steps = [
+    { label: "Tarifa",               value: 2018465,  color: "rgba(58,160,255,.9)" },
+    { label: "Tarifa comisionable",  value: 1852026,  color: "rgba(58,160,255,.8)" },
+    { label: "Comisión de naviera",  value: 431853,   color: "rgba(167,139,250,.9)" },
+    { label: "Comisión de agencia",  value: 183225,   color: "rgba(255,184,77,.9)" },
+    { label: "Neto empresa (RTS+RTSC)", value: 243798, color: "rgba(34,211,168,.9)" },
+    { label: "Comisión de ventas",   value: 143273,   color: "rgba(34,211,168,.75)" },
+    { label: "Resultado final",      value: 100525,   color: "rgba(34,211,168,.6)" },
+  ];
+
+  const canvas = document.getElementById("chartEmbudo");
+  const ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1;
+  const W = canvas.offsetWidth || 900;
+  const H = 420;
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width  = W + "px";
+  canvas.style.height = H + "px";
+  ctx.scale(dpr, dpr);
+
+  const maxVal = steps[0].value;
+  const rowH   = Math.floor((H - 20) / steps.length);
+  const maxBarW = W * 0.55;
+  const centerX = W / 2;
+  const labelColW = W * 0.26;
+  const valueColX = W * 0.78;
+
+  ctx.font = "13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
+  steps.forEach((step, i) => {
+    const barW = (step.value / maxVal) * maxBarW;
+    const y    = 10 + i * rowH;
+    const barH = rowH - 6;
+    const x    = centerX - barW / 2;
+
+    // bar
+    ctx.fillStyle = step.color;
+    const r = 5;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + barW - r, y);
+    ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+    ctx.lineTo(x + barW, y + barH - r);
+    ctx.quadraticCurveTo(x + barW, y + barH, x + barW - r, y + barH);
+    ctx.lineTo(x + r, y + barH);
+    ctx.quadraticCurveTo(x, y + barH, x, y + barH - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fill();
+
+    const midY = y + barH / 2 + 5;
+
+    // label (left)
+    ctx.fillStyle = "#94a3c4";
+    ctx.textAlign = "right";
+    ctx.fillText(step.label, labelColW, midY);
+
+    // value inside or right of bar
+    ctx.fillStyle = "#e8edf7";
+    ctx.textAlign = "left";
+    ctx.font = "bold 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    ctx.fillText("$ " + fmtMoney(step.value), valueColX, midY);
+    ctx.font = "13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+
+    // pct of tarifa
+    if (i > 0) {
+      const pct = (step.value / maxVal * 100).toFixed(1) + "%";
+      ctx.fillStyle = "#94a3c4";
+      ctx.textAlign = "left";
+      ctx.font = "11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(pct, valueColX + 90, midY);
+      ctx.font = "13px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    }
+  });
+}
+
 renderEstadisticas();
+renderEmbudo();
 loadData();
 </script>
 </body>
