@@ -125,6 +125,11 @@
       <div class="value" id="kpi-total-cobradas">$0</div>
       <div class="sub">RTS <span class="empresa-tag tag-rts">40% s/Neto</span> + RTSC <span class="empresa-tag tag-rtsc">5% Ventas</span></div>
     </div>
+    <div class="card">
+      <div class="label">Total comisiones agencia pagadas</div>
+      <div class="value" id="kpi-total-com-agt">$0</div>
+      <div class="sub">RTS <span class="empresa-tag tag-rts">Com. Agt</span> + RTSC <span class="empresa-tag tag-rtsc">Com. Agencia</span></div>
+    </div>
   </div>
 
   <!-- === SECCIÓN 2: NAVIERAS === -->
@@ -250,6 +255,10 @@ const DATA_COMISIONES = {
   rtsc_l:    [0,0,0,0,0,2034.9,6807.43,11888.68,15031.47,13551.73,29682.64],
   // RTSC col K = "5% Ventas" (comisión de venta pagada)
   rtsc_k:    [0,0,0,0,0,107.1,358.29,625.72,791.13,713.25,1562.24],
+  // SSC col 6 = "Com. Agt" (comisión pagada a agencias)
+  ssc_comAgt:[13018.8,6160.6,11392.8,6492,19397.76,43220,0,6980,0,0,0],
+  // RTSC col 5 = "Com. Agencia" (comisión pagada a agencias)
+  rtsc_comAgt:[0,0,0,0,0,0,9321.8,12331.52,18163,9683.6,27063.2],
 };
 const BENCH_AGENCIAS = {nov:266903,dic:291229};
 const BENCH_VENTA    = {nov:162608,dic:177204};
@@ -325,6 +334,10 @@ function renderEstadisticas() {
   document.getElementById("kpi-comb-agencias").textContent = "$ " + fmtMoney(combAgencias);
   document.getElementById("kpi-comb-venta").textContent    = "$ " + fmtMoney(combVenta);
   document.getElementById("kpi-total-cobradas").textContent= "$ " + fmtMoney(totalCobradas);
+
+  const totalComAgt = DATA_COMISIONES.ssc_comAgt.slice(0,n).reduce((s,v)=>s+v,0)
+                    + DATA_COMISIONES.rtsc_comAgt.slice(0,n).reduce((s,v)=>s+v,0);
+  document.getElementById("kpi-total-com-agt").textContent = "$ " + fmtMoney(totalComAgt);
 
   const pctAg = (combAgencias / BENCH_AGENCIAS.nov * 100).toFixed(1);
   const pctVt = (combVenta    / BENCH_VENTA.nov    * 100).toFixed(1);
